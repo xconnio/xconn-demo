@@ -1,0 +1,17 @@
+{
+  "name": "xconn-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "node --test src/experiments/*.test.ts"
+  },
+  "dependencies": {
+    "@xconnio/xconn": "0.10.0"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "vite": "^8.4.5"
+  }
+}

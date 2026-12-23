@@ -1,0 +1,13 @@
+# The local router. It generates a certificate and serves its hash to the page. Keep the realm as in router.yaml.
+version: '1'
+listen:
+  webtransport:
+    address: 127.0.0.1:8443
+    cert_hash_address: 127.0.0.1:8444
+realms:
+  demo:
+    anonymous_role: visitor
+    roles:
+      visitor:
+        - uri: io.xconn.demo.
+          allow: [call, register]
