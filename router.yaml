@@ -1,0 +1,14 @@
+# The public router at router.demo.xconn.io. deploy/renew-cert.sh puts the certificate beside this file.
+version: '1'
+listen:
+  webtransport:
+    address: 0.0.0.0:8443
+    cert: cert.pem
+    key: key.pem
+realms:
+  demo:
+    anonymous_role: visitor
+    roles:
+      visitor:
+        - uri: io.xconn.demo.
+          allow: [call, register]

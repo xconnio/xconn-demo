@@ -1,0 +1,15 @@
+# Limits the demo router to 20 Mbps each way. Replaces only its own table, so Docker's rules stay.
+table inet xconn_demo
+delete table inet xconn_demo
+
+table inet xconn_demo {
+  chain input {
+    type filter hook input priority filter; policy accept;
+    udp dport 8443 limit rate over 2500 kbytes/second burst 500 kbytes drop
+  }
+
+  chain output {
+    type filter hook output priority filter; policy accept;
+    udp sport 8443 limit rate over 2500 kbytes/second burst 500 kbytes drop
+  }
+}

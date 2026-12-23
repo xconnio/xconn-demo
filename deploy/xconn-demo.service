@@ -1,0 +1,26 @@
+[Unit]
+Description=XConn router for demo.xconn.io
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStartPre=+/usr/sbin/nft -f /root/scm/xconnio/xconn-demo/deploy/bandwidth.nft
+# Not /snap/bin/xconn: that moves the router out of this service, so the limits below wouldn't apply.
+ExecStart=/snap/xconn/current/bin/xconn serve -c /root/scm/xconnio/xconn-demo/router.yaml
+Restart=on-failure
+RestartSec=2
+CPUQuota=50%
+MemoryMax=512M
+
+# Running the binary directly skips the snap's sandbox, so systemd provides one.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=tmpfs
+BindReadOnlyPaths=/root/scm/xconnio/xconn-demo
+InaccessiblePaths=/etc/letsencrypt
+PrivateTmp=yes
+PrivateDevices=yes
+
+[Install]
+WantedBy=multi-user.target
