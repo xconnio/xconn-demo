@@ -1,7 +1,10 @@
 # demo.xconn.io
 
-Experiments that show what [XConn](https://github.com/xconnio/xconn) can do in the browser. The first streams live video
-from a sender to a receiver through an XConn router, each on its own WebTransport connection.
+Experiments that show what [XConn](https://github.com/xconnio/xconn) can do in the browser. Each one uses
+WebTransport connections to an XConn router:
+
+- **Video streaming** sends live video from a sender to a receiver, each on its own connection.
+- **Chat** has rooms for encrypted messages and photos. Start one and share its link, or join with a link.
 
 ## Run it locally
 

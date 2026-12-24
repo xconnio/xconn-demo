@@ -1,10 +1,6 @@
-import { WebTransportConnection } from '@xconnio/xconn'
-
+import { connect as connectRouter, REALM, UNSUPPORTED } from '../router'
 import { frameParser, packFrame, shouldSkip } from './frames'
 
-const ROUTER = import.meta.env.DEV ? 'https://127.0.0.1:8443/xconn' : 'https://router.demo.xconn.io:8443/xconn'
-const DEV_CERT_HASH = 'http://127.0.0.1:8444/wt-cert-hash'
-const REALM = 'demo'
 const BITRATE = 1_000_000
 const MAX_DURATION = 5 * 60_000
 
@@ -44,7 +40,7 @@ export function mount(root: HTMLElement): void {
 
   if (!('WebTransport' in window && 'VideoEncoder' in window && 'requestVideoFrameCallback' in video)) {
     button.disabled = true
-    status.textContent = 'This browser is missing features the demo needs. Update it, or try Chrome or Edge on a computer.'
+    status.textContent = UNSUPPORTED
     return
   }
 
@@ -77,9 +73,7 @@ export function mount(root: HTMLElement): void {
 
     async function connect(label: HTMLElement) {
       label.textContent = 'Connecting…'
-      const connection = await WebTransportConnection.connect(ROUTER, {
-        serverCertificateHashes: import.meta.env.DEV ? await devCertificate() : undefined,
-      })
+      const connection = await connectRouter()
       own(() => void connection.close())
       const session = await connection.openSession(REALM)
       session.onDisconnect(() => finish('Connection lost, start again.'))
@@ -208,12 +202,6 @@ export function mount(root: HTMLElement): void {
       fail(error)
     }
   }
-}
-
-/** The local router generates its own certificate, which the browser only accepts by its hash. */
-async function devCertificate(): Promise<WebTransportHash[]> {
-  const { hash } = (await (await fetch(DEV_CERT_HASH)).json()) as { hash: string }
-  return [{ algorithm: 'sha-256', value: Uint8Array.from(atob(hash), (character) => character.charCodeAt(0)) }]
 }
 
 function describe(error: unknown): string {

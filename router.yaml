@@ -12,3 +12,5 @@ realms:
       visitor:
         - uri: io.xconn.demo.
           allow: [call, register]
+        - uri: io.xconn.demo.chat.
+          allow: [publish, subscribe]

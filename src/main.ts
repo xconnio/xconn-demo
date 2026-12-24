@@ -1,5 +1,6 @@
 const experiments = [
   { path: 'video', title: 'Video streaming', load: () => import('./experiments/video') },
+  { path: 'chat', title: 'Chat', load: () => import('./experiments/chat') },
 ]
 
 const path = location.pathname.replaceAll('/', '') || experiments[0].path
