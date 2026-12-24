@@ -86,7 +86,8 @@ main p {
   margin: 20px 0;
 }
 
-button {
+button,
+.button {
   padding: 10px 24px;
   border: 0;
   border-radius: 8px;
@@ -97,7 +98,20 @@ button {
   cursor: pointer;
 }
 
-button:active {
+.button {
+  text-decoration: none;
+}
+
+button.quiet,
+.button {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--text);
+}
+
+button:active,
+.button:active {
   filter: brightness(0.85);
 }
 
@@ -141,6 +155,126 @@ canvas {
   object-fit: contain;
 }
 
+small {
+  color: var(--muted);
+  font: 0.8125rem/1.5 Manrope, sans-serif;
+}
+
+/* The chat fills the window, and only its messages scroll. */
+body:has(.chat) {
+  min-height: var(--visible-height, 100dvh);
+}
+
+main:has(.chat) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* Otherwise the message box widens the page on phones. */
+}
+
+[data-topic] {
+  overflow-wrap: anywhere;
+}
+
+.chat {
+  flex: 1;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat header,
+.chat form,
+.chat label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat header p {
+  flex: 1;
+  font-size: 0.875rem;
+}
+
+.chat input,
+.controls input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  scroll-margin: 24px;
+}
+
+.chat [data-text] {
+  padding-right: 48px;
+}
+
+/* Sits inside the end of the message box. */
+.chat [data-photo] {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-left: -52px; /* Its width and the gap. */
+  padding: 0;
+  background: none;
+  color: var(--muted);
+}
+
+.messages {
+  flex: 1;
+  min-height: 120px;
+  contain: size; /* Long chats scroll instead of stretching the panel. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none; /* Its adjustments look like the reader scrolling up. */
+}
+
+.messages ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.messages ol:not(:empty) + p {
+  display: none;
+}
+
+.messages li {
+  width: fit-content;
+  max-width: 80%;
+  margin: 0 auto 8px 0;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--line);
+  overflow-wrap: anywhere;
+}
+
+.messages .mine {
+  margin: 0 0 8px auto;
+  background: #1d4d4b;
+}
+
+.messages li p {
+  color: var(--text);
+}
+
+.messages img {
+  display: block;
+  max-width: 100%;
+  max-height: 240px;
+  border-radius: 8px;
+}
+
+.messages button {
+  margin-left: 8px;
+}
+
 dl {
   display: grid;
   grid-template-columns: auto auto 1fr;
@@ -178,8 +312,20 @@ dd {
     margin: 0;
   }
 
+  nav {
+    display: flex;
+  }
+
   main {
     padding: 16px;
+  }
+
+  main:has(.chat) {
+    padding-bottom: 8px;
+  }
+
+  main:has(.chat) .controls {
+    margin: 12px 0;
   }
 
   .panels {
